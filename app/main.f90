@@ -1,5 +1,13 @@
 program main
    use array_math, only: sum_squares
+   ! Alternative with [fortran] implicit-external = true in fpm.toml:
+   ! replace the active IMPLICIT NONE and entire INTERFACE block below with:
+   !
+   ! implicit none
+   ! integer :: twice
+   !
+   ! INCREMENT then has an implicit interface; TWICE also needs its return
+   ! type declared. Keep USE ARRAY_MATH for SUM_SQUARES's assumed-shape array.
    implicit none(type, external)
    interface
       pure subroutine increment(x)
